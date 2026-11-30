@@ -147,7 +147,7 @@ och namnet i `MainMenu.HIDDEN_SCENARIOS` när den ska tillbaka.
 
 ## Licenser och credits
 
-Spelet delas bara privat, men vissa tillgångar kräver ändå attribution. Lägg med:
+Vissa tillgångar kräver attribution. Lägg med:
 
 - `assets/models/soldier/CREDITS.md`: soldatmodellen (CC-BY, KolosStudios)
 - `assets/audio/CREDITS.md`: ljud
@@ -157,9 +157,9 @@ Kopiera dem till exportmappen, till exempel som `build/windows/CREDITS/`.
 
 **Orienteringskartorna:** kartorna Vidingsjö, Linghem och Campus har stenblock, snår och
 bäckar som har tolkats ur klubbarnas orienteringskartor. Själva kartbilderna följer inte med
-(`geodata/` exporteras inte), men det som tolkats ur dem är inbakat i kartorna. Att visa det
-för några kompisar är privat bruk. Lägg inte zippen offentligt (itch.io, öppna länkar och
-liknande).
+(`geodata/` exporteras inte), men det som tolkats ur dem är inbakat i kartorna. Klubbarna
+(IFK Linköpings orienteringssällskap och Linköpings Orienteringsklubb) har gett tillåtelse,
+så spelet får spridas öppet. Nämn dem i credits.
 
 ## Felsökning
 
