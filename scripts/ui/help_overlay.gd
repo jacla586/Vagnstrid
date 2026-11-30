@@ -3,7 +3,8 @@ extends Control
 ## Player rig HUD: F1 (show_help) shows the controls (ControlsPanel) over the match, the
 ## mouse freed meanwhile and captured again after. The first time a player is in a match
 ## (the mouse captured) a short card of tips (data/ui/intro.txt) shows for intro_s; seen
-## once per install (user://settings.cfg, "help" / "intro_seen").
+## once per install (user://settings.cfg, "help" / "intro_seen"). Any key, mouse click or
+## its Close button takes it away at once.
 
 const INTRO_PATH: String = "res://data/ui/intro.txt"
 const SETTINGS_PATH: String = "user://settings.cfg"
@@ -34,6 +35,24 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+func _input(event: InputEvent) -> void:
+	if _intro == null or event.is_echo():
+		return
+	if event is InputEventKey and event.is_pressed():
+		_dismiss_intro()
+	elif (event is InputEventMouseButton or event is InputEventJoypadButton) and event.is_pressed():
+		_dismiss_intro()
+		# With the mouse captured the click was only meant to close the card: don't fire or spot.
+		# With it free (Esc menu, the Close button) the click goes on to the GUI.
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			get_viewport().set_input_as_handled()
+
+
+func _dismiss_intro() -> void:
+	if _intro != null:
+		_intro_left = minf(_intro_left, 0.0)
+
+
 func _process(delta: float) -> void:
 	if not _intro_done and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_show_intro()
@@ -46,8 +65,7 @@ func _process(delta: float) -> void:
 
 
 func _toggle_controls() -> void:
-	if _intro != null:
-		_intro_left = minf(_intro_left, 0.0)
+	_dismiss_intro()
 	if _controls == null:
 		_controls = ControlsPanel.new()
 		_controls.theme = MenuTheme.get_theme()
@@ -108,4 +126,16 @@ func _show_intro() -> void:
 		text.add_theme_color_override("font_color", MenuTheme.TEXT)
 		row.add_child(text)
 		box.add_child(row)
+	var bottom := HBoxContainer.new()
+	bottom.alignment = BoxContainer.ALIGNMENT_END
+	bottom.add_theme_constant_override("separation", 12)
+	box.add_child(bottom)
+	var hint := MenuTheme.caption("Any key closes")
+	hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bottom.add_child(hint)
+	var close := Button.new()
+	close.text = "Close"
+	close.focus_mode = Control.FOCUS_NONE
+	close.pressed.connect(_dismiss_intro)
+	bottom.add_child(close)
 	_intro_left = intro_s
