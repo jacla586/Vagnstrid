@@ -4,7 +4,8 @@ extends Node
 ##
 ## Commander view: the turret holds its direction relative to the hull, so it turns
 ## with the hull. "turret_to_view" lays it on the point under the screen centre, and
-## it then keeps that hull-relative direction.
+## it then keeps that hull-relative direction. "face_front" (C) turns turret and commander's
+## view to the hull's 12 o'clock (the turret at its own traverse speed).
 ## Gunner's sight and debug view: the turret follows the view's aim every frame; on
 ## leaving them the last aim is kept relative to the hull.
 ## "fire" (main gun) only works in the gunner's sight and debug view. In the
@@ -28,6 +29,7 @@ const DRIVE_ACTIONS: Array[StringName] = [&"move_forward", &"move_backward", &"t
 var _command: TankCommand = TankCommand.new()
 var _hatch_wanted: bool = false
 var _turret_to_view_requested: bool = false
+var _face_front_requested: bool = false
 var _spot_requested: bool = false
 var _fire_armed: bool = false
 var _ammo_requested: int = -1
@@ -63,6 +65,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_hatch_wanted = not _hatch_wanted
 	elif event.is_action_pressed("turret_to_view"):
 		_turret_to_view_requested = true
+	elif event.is_action_pressed("face_front"):
+		_face_front_requested = true
 	elif event.is_action_pressed("squad_recall"):
 		_squad_order = Squad.ORDER_RECALL
 	elif event.is_action_pressed("squad_escort"):
@@ -85,6 +89,13 @@ func _physics_process(_delta: float) -> void:
 		_placed_seen = tank.placed_version
 		_hull_local_aim = Vector3(0.0, tank.get_turret_local_position().y, -1000.0)
 		_command.has_aim = true
+	if _face_front_requested:
+		_face_front_requested = false
+		_turret_to_view_requested = false
+		_hull_local_aim = Vector3(0.0, tank.get_turret_local_position().y, -1000.0)
+		_command.has_aim = true
+		if views != null:
+			views.face_hull_front()
 	_command.throttle = _drive_axis(&"move_backward", &"move_forward")
 	_command.steering = _drive_axis(&"turn_left", &"turn_right")
 	# Letting go of W rolls out instead of braking: tapping W to hold a pace is then a

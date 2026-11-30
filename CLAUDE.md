@@ -1182,7 +1182,9 @@ there and the break is over) and on the match's win/loss. Points
   net id / instance id, squads negative; `rpc_team_spot(key, point)`), moved and renewed by
   any new spot, gone when the tank is knocked out; tanks a diamond, squads a ring. Marks fade per
   `data/world/spotting.tres`. Commander view: turret holds its hull-relative
-  direction; T lays it on the view. MG: mouse 2 (roof MG in the commander view with the hatch
+  direction; T lays it on the view; C (`face_front`) turns turret and view to the hull's 12 o'clock
+  (`PlayerViews.face_hull_front`: the commander's view at once, the periscope at its speed, the turret at its
+  traverse; in the sight `GunnerCamera` slews within its lead limit until there or the mouse moves). MG: mouse 2 (roof MG in the commander view with the hatch
   open, coaxial otherwise). Binoculars: B. Hatch: H.
 - Gunner's sight zoom (2026-11-22): the mouse wheel zooms smoothly (`GunnerCamera.zoom_step` 0.88 a notch) between
   the widest and narrowest of `TankData.gunner_sight_fov_deg` (30° wide on all but the T-34's 28°, so close targets

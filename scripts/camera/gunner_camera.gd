@@ -34,6 +34,9 @@ var shake: Vector3 = Vector3.ZERO
 ## The tank and its placed_version last seen: a new spawn lays the sight on the gun.
 var _placed_tank: Tank
 var _placed_seen: int = -1
+## "face_front": the aim swings to the hull's front (as the hull turns too) until the gun is
+## there or the mouse moves; the lead limit keeps it to the turret's own pace.
+var _slewing: bool = false
 
 
 func _ready() -> void:
@@ -53,6 +56,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_zoom_fov = _clamp_zoom(_current_zoom() / zoom_step)
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var motion := event as InputEventMouseMotion
+		_slewing = false
 		# Slower mouse when zoomed in, so aim feels the same on screen.
 		var zoom_scale: float = fov / tank.data.commander_fov_deg
 		set_target_view(_target_yaw - GameSettings.look(motion.relative).x * mouse_sensitivity * zoom_scale,
@@ -68,9 +72,24 @@ func _process(_delta: float) -> void:
 			_placed_tank = tank
 			_placed_seen = tank.placed_version
 			sync_to_gun()
+			_slewing = false
+		if _slewing:
+			_slew_step()
 		_apply()
 		if current:
 			_limit_lead()
+
+
+func slew_to_hull_front() -> void:
+	_slewing = tank != null
+
+
+func _slew_step() -> void:
+	var front: Vector3 = -tank.global_basis.z
+	set_target_view(atan2(-front.x, -front.z), asin(clampf(front.y, -1.0, 1.0)))
+	var gun: Vector3 = -tank.get_gunner_sight_transform().basis.z.normalized()
+	if gun.angle_to(front) < deg_to_rad(0.5):
+		_slewing = false
 
 
 ## Sets the desired aim to where the gun points now, so entering the sight

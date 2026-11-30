@@ -554,6 +554,7 @@ Verktyg runt spelet: bakning av taktiska rutnät, kartbilder ovanifrån, fasta j
 | `H` | Lucka |
 | `B` | Kikare |
 | `T` | Vrid tornet dit chefen tittar |
+| `C` | Torn och chef tillbaka till vagnens kl 12 |
 | `X` | Rök |
 | `Q` | Skyttegrupp: karta, order och minor |
 | `G` | Skyttegrupp: kalla hem |

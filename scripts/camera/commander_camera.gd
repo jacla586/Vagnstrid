@@ -72,6 +72,15 @@ func set_target_view(yaw: float, pitch: float) -> void:
 	_target_pitch = pitch
 
 
+## Looks to the hull's 12 o'clock, level (at once with the hatch open; the periscope turns
+## at its own speed and stays within its arc of the turret).
+func face_hull_front() -> void:
+	if tank == null:
+		return
+	var forward: Vector3 = -tank.global_basis.z
+	set_target_view(atan2(-forward.x, -forward.z), 0.0)
+
+
 func get_view_yaw() -> float:
 	return _yaw
 

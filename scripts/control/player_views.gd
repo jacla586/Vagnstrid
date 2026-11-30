@@ -57,6 +57,12 @@ func is_squad_view() -> bool:
 	return _mode == ViewMode.SQUAD
 
 
+## "face_front": the commander looks and the gunner's sight swings to the hull's 12 o'clock.
+func face_hull_front() -> void:
+	commander_camera.face_hull_front()
+	gunner_camera.slew_to_hull_front()
+
+
 ## True when the active view steers the turret every frame (gunner's sight).
 func drives_turret() -> bool:
 	return _mode == ViewMode.GUNNER

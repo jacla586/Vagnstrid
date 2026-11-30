@@ -17,6 +17,7 @@ sight_zoom_in,sight_zoom_out | Zoom the gunner's sight.
 toggle_hatch | Open or close the hatch. Open: you see all round, far and clearly, but shrapnel and rifles can hit you. Closed: you are safe but only see through the periscope.
 binoculars | Binoculars: look far, from the commander's view or your squad leader's eyes.
 turret_to_view | Turn the turret to where the commander is looking.
+face_front | Turret and commander back to the tank's 12 o'clock (straight ahead of the hull).
 spot | In the commander's view: spot the enemy you are looking at. It shows on your team's maps. Enemies never get markers in the world.
 
 ## YOUR SQUAD
