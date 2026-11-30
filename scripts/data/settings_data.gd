@@ -14,6 +14,8 @@ extends Resource
 @export_group("Sound")
 ## Volumes in percent: everything, effects (guns, engines, the world), voices (radio, crew).
 @export var volume_default: float = 100.0
+## English subtitles for the Swedish voice calls (Subtitles), on by default.
+@export var subtitles_default: bool = true
 
 @export_group("Graphics presets")
 ## Preset names, low to high; each array below has one value per preset.

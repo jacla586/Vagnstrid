@@ -21,6 +21,8 @@ static var invert_y: bool = false
 static var volume_master: float = 100.0
 static var volume_effects: float = 100.0
 static var volume_voice: float = 100.0
+## English subtitles under the Swedish voice calls (Subtitles).
+static var subtitles: bool = true
 static var preset: int = 2
 static var render_scale: float = 1.0
 static var shadows: int = 2
@@ -52,6 +54,7 @@ static func load_settings() -> void:
 	volume_master = d.volume_default
 	volume_effects = d.volume_default
 	volume_voice = d.volume_default
+	subtitles = d.subtitles_default
 	fps_cap = d.fps_cap_default
 	set_preset_values(d.preset_default)
 	var cfg := ConfigFile.new()
@@ -63,6 +66,7 @@ static func load_settings() -> void:
 	volume_master = clampf(float(cfg.get_value("audio", "master", volume_master)), 0.0, 100.0)
 	volume_effects = clampf(float(cfg.get_value("audio", "effects", volume_effects)), 0.0, 100.0)
 	volume_voice = clampf(float(cfg.get_value("audio", "voice", volume_voice)), 0.0, 100.0)
+	subtitles = bool(cfg.get_value("audio", "subtitles", subtitles))
 	preset = int(cfg.get_value("video", "preset", preset))
 	render_scale = clampf(float(cfg.get_value("video", "render_scale", render_scale)), 0.5, 1.0)
 	shadows = clampi(int(cfg.get_value("video", "shadows", shadows)), 0, d.shadow_names.size() - 1)
@@ -84,6 +88,7 @@ static func save_settings() -> void:
 	cfg.set_value("audio", "master", volume_master)
 	cfg.set_value("audio", "effects", volume_effects)
 	cfg.set_value("audio", "voice", volume_voice)
+	cfg.set_value("audio", "subtitles", subtitles)
 	cfg.set_value("video", "preset", preset)
 	cfg.set_value("video", "render_scale", render_scale)
 	cfg.set_value("video", "shadows", shadows)

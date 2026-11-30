@@ -1,8 +1,9 @@
 class_name SquadRadio
 extends Node
 ## The own squad's radio: plays its calls (RadioData on the squad's data) one at a time
-## over the headset (not muffled by the hatch, not positional). No subtitles: the game's
-## text is English and the Swedish voices are a bonus for those who understand them. Contacts get a clock direction from the own tank's hull. A call of the same
+## over the headset (not muffled by the hatch, not positional). Every clip it plays gets an
+## English subtitle (`Subtitles`, made here, beside it in the HUD; Settings → Sound turns them
+## off). Contacts get a clock direction from the own tank's hull. A call of the same
 ## kind (and clock hour) isn't repeated within RadioData.repeat_cooldown_s.
 ## The own crew's shouts (TankData.crew_voice: "Vi är träffade!" when a gun round hits,
 ## "Närträff!" when one lands close) go first in the same queue, then ThunderRoad's
@@ -15,6 +16,7 @@ const _URGENT: Array[int] = [Squad.RADIO_AT_FIRE, Squad.RADIO_AT_HIT, Squad.RADI
 const COMMAND: int = -2
 
 var _player: AudioStreamPlayer
+var _subtitles: Subtitles
 var _squad: Squad
 var _tank: Tank
 var _queue: Array = []          # [stream, volume_db, kind (-1: crew, -2: command)]
@@ -30,6 +32,9 @@ func _ready() -> void:
 	_player = AudioStreamPlayer.new()
 	_player.bus = GameSettings.VOICE_BUS
 	add_child(_player)
+	_subtitles = Subtitles.new()
+	_subtitles.name = "Subtitles"
+	get_parent().add_child.call_deferred(_subtitles)
 
 
 func _process(delta: float) -> void:
@@ -69,6 +74,7 @@ func _process(delta: float) -> void:
 		_player.stream = next[0]
 		_player.volume_db = float(next[1])
 		_player.play()
+		_subtitles.show_clip(_player.stream)
 
 
 func _on_radio(kind: int, at: Vector3) -> void:

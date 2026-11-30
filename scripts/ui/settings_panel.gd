@@ -80,6 +80,8 @@ func _build() -> void:
 			func(v: float) -> void: GameSettings.volume_effects = v)
 	_slider("Voices (radio, crew)", 0.0, 100.0, 1.0, GameSettings.volume_voice, "%d %%",
 			func(v: float) -> void: GameSettings.volume_voice = v)
+	_check("English subtitles (the voices are Swedish)", GameSettings.subtitles,
+			func(on: bool) -> void: GameSettings.subtitles = on)
 	_heading("Graphics")
 	var presets := PackedStringArray(d.preset_names)
 	presets.append("Custom")

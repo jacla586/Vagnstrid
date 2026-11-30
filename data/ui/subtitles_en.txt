@@ -1,0 +1,169 @@
+# English subtitles for the Swedish voice calls (Subtitles, shown by SquadRadio).
+# "[Speaker]" starts a section; other lines: clip file name (assets/audio/radio, no extension) | English text.
+# Lines starting with "#" are comments. Swedish originals from tools/audio/transcribe.py (2026-11-30).
+
+[Squad]
+under_attack | We're under attack!
+dismount | Dismount!
+returning | Mount up!
+escort | Close protection!
+in_position | In position!
+at_fire | Firing! Clear the back blast!
+at_hit | Hit!
+at_miss | Miss!
+mine_laying | Laying a mine!
+mine_armed | Mine armed!
+mine_triggered | Mine triggered!
+armour_1 | Armour! One o'clock!
+armour_2 | Armour! Two o'clock!
+armour_3 | Armour! Three o'clock!
+armour_4 | Armour! Four o'clock!
+armour_5 | Armour! Five o'clock!
+armour_6 | Armour! Six o'clock!
+armour_7 | Armour! Seven o'clock!
+armour_8 | Armour! Eight o'clock!
+armour_9 | Armour! Nine o'clock!
+armour_10 | Armour! Ten o'clock!
+armour_11 | Armour! Eleven o'clock!
+armour_12 | Armour! Twelve o'clock!
+infantry_1 | Infantry! One o'clock!
+infantry_2 | Infantry! Two o'clock!
+infantry_3 | Infantry! Three o'clock!
+infantry_4 | Infantry! Four o'clock!
+infantry_5 | Infantry! Five o'clock!
+infantry_6 | Infantry! Six o'clock!
+infantry_7 | Infantry! Seven o'clock!
+infantry_8 | Infantry! Eight o'clock!
+infantry_9 | Infantry! Nine o'clock!
+infantry_10 | Infantry! Ten o'clock!
+infantry_11 | Infantry! Eleven o'clock!
+infantry_12 | Infantry! Twelve o'clock!
+
+[Crew]
+crew_hit | We're hit!
+crew_hit_rare | Damn, damn, damn!
+crew_hit_rare_2 | Right, now I'm angry!
+crew_near_miss | Near miss!
+crew_near_miss_2 | That was close!
+crew_near_miss_3 | They've got us in their sights!
+crew_near_miss_4 | Damn!
+crew_driver_hit | The driver's hit!
+crew_gunner_hit | The gunner's hit!
+crew_commander_hit | The commander's hit!
+crew_mine | Mine! The track's blown off!
+crew_mine_rare | Damn! My Volvo 240 would have handled this better!
+crew_he | Ho ho ho! What a bloody bang!
+crew_crash_1 | Easy now, Rally-Kalle!
+crew_crash_2 | How are you even driving?
+crew_crash_3 | Did you have Stevie Wonder as your driving instructor or what?
+crew_kill_1 | Take that, you bastard!
+crew_kill_2 | Take that, you devil!
+crew_kill_3 | And twelve points go to... SWEDEN!
+crew_kill_zone_1 | The right to roam doesn't apply here!
+crew_kill_zone_2 | No parking here!
+crew_alone_1 | We're on our own now, lads. Focus!
+crew_alone_2 | Alone is strong! Let's get them!
+crew_left_behind_1 | We're cut off! Back up, back up, back up!
+crew_left_behind_2 | We're behind enemy lines! Get us home!
+crew_left_behind_10s | Ten seconds! Now or never!
+crew_made_it_1 | Back on Mum's street. Nice driving!
+crew_made_it_2 | Phew, that was close!
+crew_start_1 | Well then. Here we are.
+crew_start_2 | Forward, comrades!
+crew_start_3 | Give 'em hell!
+crew_start_4 | I have a plan! It's timed and ready, down to the last detail!
+crew_start_5 | This is it! Focus!
+crew_start_6 | Some of you will die, but that is a sacrifice I am willing to make!
+crew_start_7 | Nothing for it but to roll!
+crew_win_1 | Good job! Let's have a fika on this!
+crew_win_2 | Like dancing on roses!
+crew_win_3 | Easy as a pancake!
+crew_win_4 | That's how you turn a grindstone!
+crew_win_5 | Done and dusted!
+crew_win_6 | A coffee on this one?
+crew_win_7 | Bloody lagom work!
+crew_loss_1 | It's not easy when it's hard!
+crew_loss_2 | Let's not exaggerate, but of course it's a bit of a shame.
+crew_loss_3 | That went down the drain!
+crew_loss_4 | Thanks and good night!
+crew_loss_5 | Well, at least we were lucky with the weather.
+crew_loss_6 | Right. Time to turn the page.
+
+[Command]
+cmd_taken | We've taken control of the area. Prepare a new attack!
+cmd_lost | We've lost control! Regroup!
+cmd_lost_rare | Now it's bloody war! They've really crapped in the blue cupboard this time! (Swedish for: now they've gone too far.)
+cmd_regrouping | They're regrouping! Prepare a new attack! Flanks, report when ready!
+cmd_enemy_coming | The enemy is coming! To your positions!
+cmd_enemy_coming_2 | Everyone ready? The enemy is coming!
+cmd_enemy_coming_3 | Firing positions! The enemy is coming!
+cmd_secured | Zone secured! Prepare to move out!
+cmd_attack_2min | Two minutes left! Pick up the pace!
+cmd_attack_1min | One minute left! Push!
+cmd_attack_1min_rare | The liquor store closes at three! Hurry up!
+cmd_defend_2min | Two minutes left! Hold the line!
+cmd_defend_1min | One minute left! Hold on!
+cmd_return | Return to your positions!
+cmd_return_rare | Mr Larsson doesn't know the regulations!
+cmd_fall_back_1 | Abandon positions! Fall back to checkpoint one!
+cmd_fall_back_2 | Abandon positions! Fall back to checkpoint two!
+cmd_fall_back_3 | Abandon positions! Fall back to checkpoint three!
+cmd_fall_back_4 | Abandon positions! Fall back to checkpoint four!
+cmd_fall_back_5 | Abandon positions! Fall back to checkpoint five!
+cmd_fall_back_6 | Abandon positions! Fall back to checkpoint six!
+cmd_fall_back_7 | Abandon positions! Fall back to checkpoint seven!
+cmd_advance_1 | The enemy is retreating! Push on!
+cmd_advance_2 | Good! Keep moving forward!
+cmd_stragglers_1 | Clean up the stragglers!
+cmd_stragglers_2 | Stragglers marked on the map. Weapons free!
+cmd_next_open_1 | Attack order! Next point! Forward!
+cmd_next_open_2 | Next checkpoint open! Forward, forward!
+cmd_tank_lost | We've lost a tank!
+cmd_bh_wave_new_1 | Recon reports new enemy forces in the area!
+cmd_bh_wave_new_2 | Enemy armour in the area!
+cmd_bh_wave_cleared_1 | Enemy destroyed!
+cmd_bh_wave_cleared_2 | Good job! Reload and get ready for the next fight!
+cmd_koth_open | New attack order! Forward!
+cmd_koth_next | Next point marked! Get ready to move!
+cmd_koth_advantage | We have the upper hand!
+cmd_koth_outnumbered | They outnumber us! Reinforcements, quickly!
+cmd_koth_closing | The zone closes soon!
+cmd_koth_near_win | A little more! Hold on!
+cmd_koth_enemy_near_1 | The enemy is winning! Sharpen up!
+cmd_koth_enemy_near_2 | The enemy is winning! Come on! Move!
+
+[Instructor]
+tut_0_welcome | Welcome to the training ground. You're the tank commander, and this is your tank. We'll take it step by step.
+tut_1_drive | Drive to the marker: W and S for speed, A and D to turn.
+tut_1_done | Good, we'll stop there.
+tut_2_open | Open the hatch with H. Now you can see everything around you.
+tut_2_danger | But remember: with the hatch open, shrapnel and bullets can hit you.
+tut_2_close | Close the hatch again with H. Now you're protected, but you only see through the periscopes.
+tut_3_binoculars | Open the hatch and raise the binoculars with B. There's a tank at the forest edge. Find it!
+tut_3_map | The target is inside the circle on the map. Press M if you can't find it.
+tut_3_hatch_first | Open the hatch first. The binoculars only work with the hatch open.
+tut_3_done | There it is! Good spotting!
+tut_4_spot | Mark the target with the left mouse button, and the whole team sees it on the map.
+tut_4_done | Target marked.
+tut_5_turret | Press T, and the gunner turns the turret to where you're looking.
+tut_5_sight | Go to the gunner's sight by pressing Shift. Lay the sight on the target and fire.
+tut_5_short | Short! Raise the sight one mark on the range scale.
+tut_5_long | Long! Lower the sight one mark.
+tut_5_hit | Hit! Nice shooting!
+tut_6_he | Armour-piercing won't bite on this one. Switch to HE and shoot the track.
+tut_6_bounce | It bounces! Switch to HE and aim at the track.
+tut_6_west | It's at the forest edge to the west.
+tut_6_done | Track's off. That one isn't going anywhere.
+tut_7_map | You have a squad with you. Open the squad map with Q and send them to the grove with the left mouse button.
+tut_7_mine | Open the squad map again and right-click on the road, and they'll lay a mine.
+tut_7_recall | Call the squad back with G.
+tut_7_done | The squad has mounted up. Good!
+tut_8_under_fire | We're under fire! Lay smoke with X and back up behind the crest!
+tut_8_done | Good. They can't see us here.
+tut_9_test | Last exercise. Two enemy tanks are in the area. Use everything you've learned. Knock them out.
+tut_9_map | The enemy is inside the circle on the map.
+tut_9_one_left | One down, one to go!
+tut_9_done | Exercise complete. You're ready for real combat.
+tut_skip | Okay, we'll skip ahead.
+tut_restart | You drive like my mother-in-law. Try again.
+tut_crash | Hey, Rally-Kalle, calm down a bit!

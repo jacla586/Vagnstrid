@@ -205,7 +205,10 @@ shows on the minimap. This is what we test first.
   wiped out, a full squad is back after `wipe_cooldown_s`. HUD: `SquadPanel`.
   Radio (`Squad.radio` signal, kinds `RADIO_*`: under attack (withdraw), returning, in
   position, armour/infantry contact, AT round coming, mines): `SquadRadio` in the player rig plays the own
-  squad's calls one at a time on Master (not muffled), no subtitles (game text is English; the Swedish voices are a bonus); contacts get a
+  squad's calls one at a time on Master (not muffled), every clip with an English subtitle (`Subtitles`, made by SquadRadio
+  in the HUD: "Speaker: text" from `data/ui/subtitles_en.txt` by clip file name, one line per clip in assets/audio/radio,
+  add one for every new recording; `GameSettings.subtitles`, Settings → Sound, on by default; the first 3 lines of a
+  match say how to turn them off; 2026-11-30); contacts get a
   clock hour from the tank's hull. Lines and recordings in `RadioData`
   (`data/squads/radio_sv.tres`, Swedish, `assets/audio/radio/`: ElevenLabs recordings in
   `geodata/sound/` filtered by `tools/audio/make_elevenlabs.sh` (it also cuts the clock hours);
@@ -837,7 +840,7 @@ shows on the minimap. This is what we test first.
   the checkpoint, defenders back `pause_defender_back_m` (200) past it (at most to the next zone's near edge),
   ThunderRoadBots `_regroup`s attackers. Either way everyone gets fresh orders when it ends (`_on_ceasefire_over`). HUD: "CHECKPOINT n TAKEN – REGROUP" / "FALL BACK TO CHECKPOINT n"; a capture flashes a big
 ZONE CAPTURED / ZONE LOST (`ThunderPanel._flash`, `flash_s`; smaller ones for round start, ceasefire over / enemy
-advancing, enemy regrouping, 2/1 minutes left). No Swedish subtitles anywhere (the English flash says what happens). Command radio (`ThunderRoadData.calls`,
+advancing, enemy regrouping, 2/1 minutes left). Its voice calls get English subtitles like all others (`Subtitles`). Command radio (`ThunderRoadData.calls`,
 `ThunderCallsData`, `data/modes/thunder_calls_sv.tres`, recordings `assets/audio/radio/cmd_*.ogg` from
 `make_elevenlabs.sh <src> <out> thunder`): ThunderPanel queues them in `SquadRadio.command_call` (after crew
 shouts, before squad calls): taken / last one secured, lost + "Fall tillbaka till ÅSA n" (n = the next checkpoint: the recording, which ends on "ÅSA", plus a number cut from the clock hours, cut points in the script), the enemy regrouping mid-ceasefire
@@ -1211,7 +1214,7 @@ there and the break is over) and on the match's win/loss. Points
   when a new control comes.
 - Settings (`SettingsPanel`, from the main menu's Settings and the Esc menu's Settings…; values in `GameSettings`,
   `user://settings.cfg` sections input/audio/video, defaults and presets in `SettingsData`, `data/ui/settings.tres`):
-  mouse factor and invert (every camera takes motion through `GameSettings.look`), volumes on buses Master,
+  mouse factor and invert (every camera takes motion through `GameSettings.look`), English subtitles on/off, volumes on buses Master,
   `Effects` (World, Own and Blast send to it; ping and Wilhelm play on it) and `Voice` (SquadRadio), graphics
   presets Low/Medium/High or Custom (render scale with FSR, shadows off/near/normal/far, SSAO, glow,
   anti-aliasing, grass range (`GroundCover` copies its rules at map load), mesh LOD threshold), window mode,
