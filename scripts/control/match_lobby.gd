@@ -189,7 +189,7 @@ func _on_tank_chosen(cfg: TankConfig) -> void:
 			return
 		_screen.set_busy("Deploying…")
 		_waiting_s = 0.0
-		game.request_deploy(cfg)
+		game.request_deploy(cfg, _team)
 		return
 	if not _offline_ready:
 		_screen.set_busy("Getting ready…")

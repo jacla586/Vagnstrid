@@ -42,6 +42,9 @@ var known_peers: Dictionary = {}
 var server: DedicatedServer
 ## Host: players who said ready while the next map was still loading.
 var _pending_ready: Array[int] = []
+## Host: lobby choices (peer -> [team, tank key or ""]) that came while the next map was still
+## loading; NetGame plays them once it runs (they were lost before: a deploy then did nothing).
+var _pending_lobby: Dictionary = {}
 var _vote_panel: VotePanel
 var _load_gen: int = 0
 ## Client: when the dedicated server's next-map vote opens (ticks msec), -1 = none due.
@@ -254,6 +257,7 @@ func _on_peer_disconnected(id: int) -> void:
 		server.on_peer_left(id)
 	known_peers.erase(id)
 	_pending_ready.erase(id)
+	_pending_lobby.erase(id)
 	if NetRole.is_host() and game != null:
 		game.on_client_left(id)
 
@@ -328,10 +332,24 @@ func rpc_ready() -> void:
 	if not NetRole.is_host():
 		return
 	var peer: int = multiplayer.get_remote_sender_id()
-	if game != null and game.is_inside_tree() and game.get_parent().scene_file_path == map_path:
+	_pending_lobby.erase(peer)   # choices sent before this were made in the old map's lobby
+	if _game_ready():
 		game.on_client_ready(peer)
 	elif not _pending_ready.has(peer):
 		_pending_ready.append(peer)   # the host is still loading the same map
+
+
+## Host: the NetGame of the map being played is up (not the old map's while the next loads).
+func _game_ready() -> bool:
+	return game != null and is_instance_valid(game) and game.is_inside_tree() \
+			and game.get_parent().scene_file_path == map_path
+
+
+## Host (NetGame, once the map is up): lobby choices that came while it loaded.
+func take_pending_lobby() -> Dictionary:
+	var out: Dictionary = _pending_lobby.duplicate()
+	_pending_lobby.clear()
+	return out
 
 
 ## Host (NetGame, once the map is up): the players who were ready before it.
@@ -509,14 +527,25 @@ func rpc_tree_felled(field: NodePath, index: int, direction: Vector3) -> void:
 ## Lobby (MatchLobby): client -> host team and tank, host -> clients the roster.
 @rpc("any_peer", "call_remote", "reliable", 2)
 func rpc_pick_team(team: int) -> void:
-	if NetRole.is_host() and game != null:
-		game.on_pick_team(multiplayer.get_remote_sender_id(), team)
+	if not NetRole.is_host():
+		return
+	var peer: int = multiplayer.get_remote_sender_id()
+	if _game_ready():
+		game.on_pick_team(peer, team)
+	else:
+		_pending_lobby[peer] = [team, ""]
 
 
+## The team comes along, so a deploy works even if the team pick was lost.
 @rpc("any_peer", "call_remote", "reliable", 2)
-func rpc_deploy(config_key: String) -> void:
-	if NetRole.is_host() and game != null:
-		game.on_deploy(multiplayer.get_remote_sender_id(), config_key)
+func rpc_deploy(config_key: String, team: int) -> void:
+	if not NetRole.is_host():
+		return
+	var peer: int = multiplayer.get_remote_sender_id()
+	if _game_ready():
+		game.on_deploy(peer, config_key, team)
+	else:
+		_pending_lobby[peer] = [team, config_key]
 
 
 @rpc("authority", "call_remote", "reliable", 2)

@@ -137,6 +137,15 @@ func _ready_pending() -> void:
 	for peer: int in NetSession.instance.take_pending_ready():
 		if peer in multiplayer.get_peers():
 			on_client_ready(peer)
+	var lobby: Dictionary = NetSession.instance.take_pending_lobby()
+	for peer: int in lobby:
+		if not peer in multiplayer.get_peers():
+			continue
+		var choice: Array = lobby[peer]
+		if str(choice[1]).is_empty():
+			on_pick_team(peer, int(choice[0]))
+		else:
+			on_deploy(peer, str(choice[1]), int(choice[0]))
 
 
 func _exit_tree() -> void:
@@ -509,12 +518,13 @@ func pick_team(team: int) -> void:
 		NetSession.instance.rpc_id(1, "rpc_pick_team", team)
 
 
-## Any machine: this player is ready, in `cfg` (a preset).
-func request_deploy(cfg: TankConfig) -> void:
+## Any machine: this player is ready, in `cfg` (a preset), on `team` (sent again here: a
+## pick_team lost while the host loaded a map left the deploy doing nothing).
+func request_deploy(cfg: TankConfig, team: int) -> void:
 	if NetRole.is_host():
-		on_deploy(1, cfg.key())
+		on_deploy(1, cfg.key(), team)
 	else:
-		NetSession.instance.rpc_id(1, "rpc_deploy", cfg.key())
+		NetSession.instance.rpc_id(1, "rpc_deploy", cfg.key(), team)
 
 
 ## Host: `peer` (without a tank) picked a team.
@@ -525,9 +535,13 @@ func on_pick_team(peer: int, team: int) -> void:
 	_push_roster()
 
 
-## Host: `peer` chose its tank: it spawns on its team, a bot there making room.
-func on_deploy(peer: int, config_key: String) -> void:
-	if not teams.has(peer) or tank_of_peer(peer) != null:
+## Host: `peer` chose its tank: it spawns on `team`, a bot there making room.
+func on_deploy(peer: int, config_key: String, team: int) -> void:
+	if tank_of_peer(peer) != null:
+		return
+	if team >= 0 and team <= 1:
+		teams[peer] = team
+	elif not teams.has(peer):
 		return
 	var cfg: TankConfig = TankConfigs.preset_of_key(config_key)
 	if cfg == null:
