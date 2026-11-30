@@ -1,14 +1,41 @@
 # Vagnstrid
 
-_Hobbyprojekt · Godot 4.7 · Linköping i skala 1:1_
+**Ett gratis stridsvagnsspel utan grind, på riktiga gator i Linköping.**
+Du är vagnchefen i kupolen, och allt du vet om fienden har du sett med egna ögon.
 
-**▶ [Se trailern på YouTube](https://youtu.be/sA6pKXXAKo8)**
+### [⬇ Ladda ner spelet (Windows / Linux)](https://github.com/jacla586/Vagnstrid/releases/latest) · [▶ Se trailern](https://youtu.be/sA6pKXXAKo8)
 
 [![Vagnstrid – trailer](https://img.youtube.com/vi/sA6pKXXAKo8/maxresdefault.jpg)](https://youtu.be/sA6pKXXAKo8)
 
-Du är vagnchefen. **Allt du vet om fienden ser du med egna ögon.**
+- **Spela direkt, ensam.** Bottarna följer samma regler som du och fyller lagen, så du behöver ingen annan online. En tutorial lär dig grunderna.
+- **Ingen grind.** Inget konto, ingen inloggning, inga köp, inget att låsa upp. Alla fem vagnarna är valbara från första matchen.
+- **Med kompisar:** co-op mot vågor av bottar, eller lag mot lag där bottar fyller ut. En av er trycker Host, de andra Join ([så här](SPELA_ONLINE.md)).
+- **Tre spellägen** på sex kartor byggda ur öppna geodata: King of the Hill, Thunder Road och Fri strid.
 
 ![Stridsvagn och infanterigrupp i gryningen medan en granat briserar på fältet](docs/readme/hero.jpg)
+
+## Kom igång
+
+1. Hämta zippen för ditt system under **[senaste versionen](https://github.com/jacla586/Vagnstrid/releases/latest)** (Assets, cirka 640 MB).
+2. Packa upp hela mappen och starta `Vagnstrid.exe` (Windows) eller `Vagnstrid.x86_64` (Linux).
+3. Första gången: tryck på **Tutorial** i huvudmenyn. Sedan **Single player**.
+
+**Windows varnar?** Det är normalt för små hobbyspel som inte har köpt ett kodsigneringscertifikat, inte ett tecken på att något är fel. Högerklicka på zippen innan du packar upp → Egenskaper → bocka i **Avblockera**. Säger Windows "Windows skyddade datorn": klicka **Mer info** → **Kör ändå**. Hela beskrivningen följer med i zippen (`WINDOWS_AVBLOCKERA.txt`).
+
+**Systemkrav:** Windows 10/11 eller Linux (64-bit) och ett grafikkort med Vulkan-stöd. Kartorna är detaljerade, så ett medelstarkt spelkort från de senaste åren rekommenderas. Alla som spelar ihop behöver samma version.
+
+<details>
+<summary><b>In English</b></summary>
+
+**Vagnstrid** is a free, semi-realistic tank game in the spirit of War Thunder, without the grind: no account, no purchases, nothing to unlock. You are the tank commander in the cupola. Open the hatch for a full 360° view and binoculars, but you are exposed to shrapnel and snipers; close it and you are safe, but you only see through a narrow periscope. There are no markers over enemies in the 3D world: what you know is what you have seen. Bots play by exactly the same rules.
+
+Play alone against bots (with a tutorial), co-op against waves of bots, or team versus team with friends, where bots fill the gaps. The maps are real parts of Linköping, Sweden, built 1:1 from open geodata. The game text is in English; the radio voices are Swedish.
+
+**[Download for Windows / Linux](https://github.com/jacla586/Vagnstrid/releases/latest)** (about 640 MB), unzip and run `Vagnstrid.exe` or `Vagnstrid.x86_64`. On Windows, right-click the zip → Properties → tick **Unblock** before unzipping; if SmartScreen warns, click **More info** → **Run anyway** (the game isn't code-signed, which is normal for hobby games). Needs a Vulkan-capable GPU.
+
+</details>
+
+---
 
 ## Luckan: spelets kärnidé
 
@@ -538,17 +565,10 @@ Verktyg runt spelet: bakning av taktiska rutnät, kartbilder ovanifrån, fasta j
 | `F3` | Statistik: fps och nät |
 | `Esc` | Meny: byt vagn, byt lag, överge |
 
-## Köra spelet
-
-**Färdigt bygge:** packa upp och starta `Vagnstrid.exe` (Windows) eller `Vagnstrid.x86_64` (Linux).
+## För utvecklare
 
 **Från källkoden:** installera [Godot 4.7](https://godotengine.org/download), öppna mappen som
 projekt och tryck F5. Första importen tar en stund, eftersom kartorna är stora.
-
-Systemkrav: ett grafikkort med Vulkan-stöd. Kartorna är detaljerade, så ett medelstarkt
-spelkort från de senaste åren rekommenderas.
-
-## För utvecklare
 
 [CLAUDE.md](CLAUDE.md) är projektets regler och tekniska översikt (skriven för Claude Code, men
 läsbar för människor). Kartpipelinen beskrivs i [geodata/CLAUDE.md](geodata/CLAUDE.md), och
@@ -557,6 +577,6 @@ bibliotek står i [CREDITS.md](CREDITS.md) (och under Credits i huvudmenyn).
 
 ---
 
-Vagnstrid är ett hobbyspel som inte ges ut. Koden är skriven med Claude Code. Kartdata: OpenStreetMap-bidragsgivare (ODbL), Lantmäteriet (CC BY 4.0), Naturvårdsverket NMD, Trafikverket NVDB, Jordbruksverket, Mapillary (CC BY-SA 4.0), Copernicus DEM. Orienteringskartor med tillåtelse av IFK Linköpings orienteringssällskap (Linghem) och Linköpings Orienteringsklubb (Linköping). Soldat: KolosStudios (CC BY 3.0), animationer Mixamo. Ljud: Freesound och Kenney (CC0). Röster: ElevenLabs. Texturer: ambientCG (CC0). Ikon: Google Gemini.
+Vagnstrid är ett gratis hobbyspel, byggt för att slippa grinden i War Thunder. Koden är skriven med Claude Code. Kartdata: OpenStreetMap-bidragsgivare (ODbL), Lantmäteriet (CC BY 4.0), Naturvårdsverket NMD, Trafikverket NVDB, Jordbruksverket, Mapillary (CC BY-SA 4.0), Copernicus DEM. Orienteringskartor med tillåtelse av IFK Linköpings orienteringssällskap (Linghem) och Linköpings Orienteringsklubb (Linköping). Soldat: KolosStudios (CC BY 3.0), animationer Mixamo. Ljud: Freesound och Kenney (CC0). Röster: ElevenLabs. Texturer: ambientCG (CC0). Ikon: Google Gemini.
 
 Alla bilder är renderade i spelet: trailerscener, jämförelsevyer och nya vagnrenderingar från 23 november 2026.
